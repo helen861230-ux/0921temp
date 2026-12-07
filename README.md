@@ -2,6 +2,14 @@
 
 使用 **Streamlit + Python sqlite3**，從本機 SQLite 查詢地區氣溫，以折線圖及表格呈現 7／14／30 天或自訂日期範圍。不需要部署公開網站。
 
+## 1207安全掃描與修補
+
+2026-12-07 對本專案進行靜態規則搜尋與程式碼核對，整理出公開部署時需注意的同步端點授權、CWA 即時代理資源控制、Streamlit 手動更新節流與錯誤資訊揭露等問題。**本次只有掃描與修補建議，沒有修改網站程式或執行正式修補。** 儲存庫目前以本機展示為主；未執行 Kali／ZAP 動態掃描或套件 CVE 查詢，不能將未測項目視為通過。
+
+- [掃描與修補建議報告](docs/security/scan-and-remediation-2026-12-07.md)：掃描方法、四項發現、程式證據及建議修法。
+- [SDLC 安全驗收報告](docs/security/sdlc-review-2026-12-07.md)：系統資料流、安全需求、HTTP 控制與待驗證清單。
+- [一頁摘要 HTML](docs/security/one-page-summary-2026-12-07.html)：適合快速瀏覽與列印的摘要。
+
 ## 本機展示（必須先啟動）
 
 [HW1: CWA 天氣預報網站 using AI Agent](http://localhost:8501/)
