@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0921temp CWA 網站｜安全掃描一頁摘要</title>
+  <style>
+    :root { --navy:#102638; --teal:#0b7777; --pale:#f2f7f7; --line:#d5e2e5; --ink:#162c39; --muted:#58717b; --red:#b73836; --amber:#a96709; --blue:#246f87; }
+    * { box-sizing:border-box; }
+    html { background:#e9eff0; }
+    body { margin:0; color:var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; line-height:1.45; }
+    .sheet { width:min(100%, 900px); margin:24px auto; background:white; min-height:1070px; box-shadow:0 14px 50px #14303922; border-radius:14px; overflow:hidden; }
+    header { background:linear-gradient(120deg,#0d293a,#0b5c64); color:white; padding:30px 40px 26px; position:relative; }
+    .eyebrow { letter-spacing:.17em; font-size:12px; font-weight:800; color:#a3e8db; }
+    h1 { font-size:29px; margin:6px 0 8px; line-height:1.25; }
+    .subtitle { font-size:14px; color:#d7e7e9; }
+    .status { display:inline-block; font-size:12px; font-weight:800; padding:6px 10px; color:#fff; border:1px solid #83b9b9; border-radius:100px; margin-top:14px; }
+    main { padding:24px 40px 22px; }
+    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 22px; }
+    .metric { border:1px solid var(--line); border-radius:10px; padding:12px 15px; background:#f8fbfb; }
+    .metric strong { font-size:24px; display:block; line-height:1.2; color:var(--teal); }
+    .metric span { color:var(--muted); font-size:12px; }
+    h2 { font-size:17px; margin:20px 0 10px; padding-left:10px; border-left:4px solid var(--teal); }
+    .flow { display:flex; align-items:center; gap:8px; background:var(--pale); border:1px solid var(--line); border-radius:10px; padding:12px; flex-wrap:wrap; font-size:12px; }
+    .node { background:white; border:1px solid #b7d0d3; padding:6px 9px; border-radius:6px; font-weight:700; }
+    .arrow { color:var(--teal); font-weight:900; }
+    .caption { color:var(--muted); font-size:11px; margin:5px 0 0; }
+    .findings { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .finding { border:1px solid var(--line); border-radius:10px; padding:13px 14px; min-height:141px; }
+    .finding .top { display:flex; align-items:center; gap:7px; margin-bottom:5px; }
+    .tag { padding:2px 8px; border-radius:5px; font-size:11px; font-weight:800; color:white; white-space:nowrap; }
+    .high { background:var(--red); } .medium { background:var(--amber); } .low { background:var(--blue); }
+    .finding h3 { margin:0; font-size:14px; }
+    .finding p { margin:5px 0; font-size:12px; }
+    .finding .context { color:var(--muted); }
+    .finding .fix { color:#0a6264; font-weight:700; }
+    .source { display:block; margin-top:6px; font-size:11px; color:#52717a; text-decoration:none; overflow-wrap:anywhere; }
+    .notice { background:#fff8eb; border:1px solid #ebd8ad; border-left:4px solid #c88716; padding:10px 13px; border-radius:7px; font-size:12px; margin-top:17px; }
+    .bottom { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:15px; }
+    .box { border:1px solid var(--line); background:#fbfdfd; border-radius:9px; padding:10px 13px; }
+    .box h3 { margin:0 0 5px; font-size:13px; }
+    .box ul { margin:0; padding-left:17px; font-size:11px; color:#39535d; }
+    .box li { margin:2px 0; }
+    footer { border-top:1px solid var(--line); padding:12px 40px 18px; color:var(--muted); font-size:10px; display:flex; justify-content:space-between; gap:12px; }
+    a { color:inherit; }
+    @page { size:A4; margin:10mm; }
+    @media print { html {background:white;} .sheet { width:100%; min-height:0; margin:0; box-shadow:none; border-radius:0;} header{ print-color-adjust:exact; -webkit-print-color-adjust:exact;} .tag,.notice,.flow,.metric{print-color-adjust:exact;-webkit-print-color-adjust:exact;} a{text-decoration:none;} }
+    @media (max-width:640px) { .sheet{margin:0;border-radius:0;min-height:0;} header,main{padding-left:20px;padding-right:20px;} footer{padding-left:20px;padding-right:20px;display:block;} h1{font-size:24px;} .findings,.bottom{grid-template-columns:1fr;} .summary{gap:6px;} .metric{padding:9px;} .metric strong{font-size:21px;} }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <div class="eyebrow">CWA WEATHER · SECURITY REVIEW</div>
+      <h1>0921temp 網站安全掃描｜一頁摘要</h1>
+      <div class="subtitle">靜態規則搜尋＋程式碼核對　·　2026-12-07　·　commit c755b985</div>
+      <span class="status">掃描與修補建議完成　｜　網站程式未修改</span>
+    </header>
+    <main>
+      <section class="summary" aria-label="掃描數字">
+        <div class="metric"><strong>23</strong><span>原始碼與設定檔</span></div>
+        <div class="metric"><strong>4</strong><span>需處理的發現</span></div>
+        <div class="metric"><strong>0</strong><span>網站程式修改</span></div>
+      </section>
+      <h2>系統範圍與信任邊界</h2>
+      <div class="flow" aria-label="Next.js 資料流">
+        <span class="node">訪客 HTTP</span><span class="arrow">→</span><span class="node">Next.js API</span><span class="arrow">→</span><span class="node">CWA API</span><span class="arrow">→</span><span class="node">SQLite</span><span class="arrow">→</span><span class="node">GIS</span>
+      </div>
+      <p class="caption">另一路：CWA／CODiS → Python ETL → data.db → Streamlit／Folium。此專案沒有 Flask。</p>
+      <h2>掃描發現與建議處理</h2>
+      <section class="findings" aria-label="四項發現">
+        <article class="finding"><div class="top"><span class="tag high">高 · F-01</span><h3>同步端點可由訪客觸發</h3></div><p>POST /api/sync 未見管理者授權與頻率限制；公開部署時可反覆觸發 CWA 查詢及 SQLite 寫入。</p><p class="fix">建議：關閉公開入口，或加入伺服器端授權、節流與並發控制。</p><a class="source" href="https://github.com/helen861230-ux/0921temp/blob/c755b9855cc74874e227037544532d308f3273c7/app/api/sync/route.ts#L8-L20">證據：app/api/sync/route.ts:8–20 ↗</a></article>
+        <article class="finding"><div class="top"><span class="tag medium">中 · F-02</span><h3>即時代理缺少資源控制</h3></div><p>GET /api/cwa 的 limit 採 parseInt、未見上限與節流；raw=true 可回傳原始物件。</p><p class="fix">建議：嚴格驗證參數、減少回傳欄位、加快取與頻率限制。</p><a class="source" href="https://github.com/helen861230-ux/0921temp/blob/c755b9855cc74874e227037544532d308f3273c7/app/api/cwa/route.ts#L4-L30">證據：app/api/cwa/route.ts:4–30 ↗</a></article>
+        <article class="finding"><div class="top"><span class="tag medium">中 · F-03</span><h3>手動更新可略過節流</h3></div><p>Streamlit「立即更新資料」傳 force=True，會略過一般 15 分鐘限制；公開部署時可反覆執行更新。</p><p class="fix">建議：限定管理者操作，或改用背景排程與共用冷卻時間。</p><a class="source" href="https://github.com/helen861230-ux/0921temp/blob/c755b9855cc74874e227037544532d308f3273c7/auto_update.py#L19-L41">證據：auto_update.py:19–41 ↗</a></article>
+        <article class="finding"><div class="top"><span class="tag low">低 · F-04</span><h3>錯誤與診斷資訊過多</h3></div><p>三個 API 會回傳例外訊息；診斷腳本輸出金鑰片段。未證實完整金鑰洩漏。</p><p class="fix">建議：統一對外錯誤，移除金鑰片段及敏感日誌內容。</p><a class="source" href="https://github.com/helen861230-ux/0921temp/blob/c755b9855cc74874e227037544532d308f3273c7/scripts/inspect-cwa.mjs#L37-L50">證據：scripts/inspect-cwa.mjs:37–50 ↗</a></article>
+      </section>
+      <div class="notice"><strong>判讀邊界：</strong>儲存庫文件描述本機展示，尚無公開網站網址；上列風險主要針對對外部署。未執行 Kali 工具、ZAP、Nmap、Nikto、依賴 CVE 查詢或實際 HTTP 測試；未測項目不能視為通過。</div>
+      <section class="bottom">
+        <div class="box"><h3>已有的保護跡象</h3><ul><li>已檢查 SQL 路徑使用參數化查詢，未見直接 SQL 注入證據。</li><li>.gitignore 排除 env 與資料庫；Git 歷史及部署祕密未掃描。</li></ul></div>
+        <div class="box"><h3>掃描結論</h3><ul><li>優先處理 F-01；其後限制 F-02、F-03，再改善 F-04。</li><li>本次只提供修補建議，沒有實施修補或複驗。</li></ul></div>
+      </section>
+    </main>
+    <footer><span>完整證據見「0921temp 靜態掃描與修補建議報告」</span><span>僅限 commit c755b985 的程式碼審查結果</span></footer>
+  </div>
+</body>
+</html>
