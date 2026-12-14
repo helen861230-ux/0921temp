@@ -1,6 +1,19 @@
 # HW1: CWA 天氣預報網站 using AI Agent
 
-使用 **Streamlit + Python sqlite3**，從本機 SQLite 查詢地區氣溫，以折線圖及表格呈現 7／14／30 天或自訂日期範圍。不需要部署公開網站。
+使用 **Streamlit + Python sqlite3**，從本機 SQLite 查詢地區氣溫，以折線圖及表格呈現 7／14／30 天或自訂日期範圍。可本機展示，也可按下方步驟部署免費雲端展示。
+
+## 雲端持續更新展示（免費方案，待部署）
+
+GitHub 儲存庫不會自行啟動 Python 網站；`localhost:8501` 只供本機使用。可將本 repo 連至 [Streamlit Community Cloud](https://share.streamlit.io/)，選擇 `main` 分支與 `app.py` 作為入口，部署後再把取得的 `https://…streamlit.app` 網址放在 README。雲端設定的 Secrets（不要提交至 GitHub）使用：
+
+```toml
+FORECAST_CLOUD_DEMO = "1"
+CWA_API_KEY = "你的 CWA API 金鑰"
+```
+
+雲端模式使用 Python 直接讀取 CODiS 歷史與 CWA 即時觀測，不需 Node 同步服務；資料庫不存在時從官方資料重建最近 30 天歷史。訪客開啟或重新整理頁面時檢查更新，**同一個運行程序每 15 分鐘最多嘗試一次**，當日觀測是已收集樣本，不是完整日極值。雲端模式沒有對訪客開放「立即更新資料」按鈕。
+
+免費 Community Cloud 可能在閒置後休眠，重新開啟需喚醒；本機 SQLite 檔案不保證跨重啟保留，因此會於重啟後重新取得近期資料。若 CWA/CODiS 暫時不可用，頁面會提示資料未更新；此方案不等於 24 小時背景收集與永久保存完整歷史。部署成功後，先用非開發者瀏覽器開啟並核對資料日期、六區及 CSV，再把公開網址替換本機展示連結。參閱 [Streamlit 部署](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)、[Secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management) 與 [儲存限制](https://docs.streamlit.io/develop/concepts/connections/connecting-to-data)。
 
 ## 1207安全掃描與修補
 
