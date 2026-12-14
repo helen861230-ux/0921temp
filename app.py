@@ -18,10 +18,16 @@ st.caption('HW1 · 地區氣溫查詢｜CWA → Python → SQLite → Streamlit'
 db_path = Path(os.environ.get('FORECAST_DB_PATH', str(DB_PATH)))
 # Alternate databases (including tests) are never automatically modified.
 if db_path.resolve() == DB_PATH.resolve() and os.environ.get('FORECAST_AUTO_UPDATE', '1') != '0':
-    from auto_update import update_history
-    force_update = st.sidebar.button('立即更新資料')
-    with st.spinner('檢查最新觀測日期；需要更新時會下載資料，請稍候…'):
-        update_result = update_history(force=force_update)
+    if os.environ.get('FORECAST_CLOUD_DEMO') == '1':
+        from cloud_weather import refresh_if_due
+        with st.spinner('檢查最新觀測；首次啟動會重建近期歷史，請稍候…'):
+            update_result = refresh_if_due()
+        st.sidebar.caption('雲端展示：開啟或重新整理時檢查，每 15 分鐘最多更新一次。')
+    else:
+        from auto_update import update_history
+        force_update = st.sidebar.button('立即更新資料')
+        with st.spinner('檢查最新觀測日期；需要更新時會下載資料，請稍候…'):
+            update_result = update_history(force=force_update)
     if update_result:
         (st.success if update_result[0] else st.warning)(update_result[1])
 try:
