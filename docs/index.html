@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺灣六區氣溫｜CWA 靜態展示</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{font-family:system-ui,"Noto Sans TC",sans-serif;color:#173044;background:#f2f7f9}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(125deg,#0e485d,#087c88);color:#fff;padding:38px max(20px,calc((100% - 1100px)/2))}h1{font-size:clamp(26px,4vw,42px);margin:8px 0}.eyebrow{letter-spacing:.14em;font-size:12px;font-weight:800;color:#b7f1ed}main{max-width:1100px;margin:auto;padding:24px 18px 50px}.lead{max-width:760px;line-height:1.7}a{color:#126d84}.button{display:inline-block;background:#fff;color:#07596b;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:700;margin-top:10px}.panel{background:#fff;border:1px solid #d9e6ea;border-radius:14px;box-shadow:0 4px 18px #1539470c;padding:20px;margin:18px 0}h2{font-size:21px;margin:0 0 10px}.muted{color:#5d7280}#map{height:450px;border-radius:10px;background:#e8f2f2}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5edef}th{background:#eff6f8}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.notice{border-left:4px solid #d58a28;padding:9px 13px;background:#fff8ea}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:13px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:5px}footer{font-size:13px;color:#657987;line-height:1.7}@media(max-width:750px){.grid{grid-template-columns:1fr}#map{height:340px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">CWA × SQLITE × GIS</div><h1>臺灣六區氣溫地圖</h1><p class="lead">中央氣象署代表測站歷史日資料的靜態展示。資料更新後會顯示最新取得的日期；點地圖標記查看六區最高與最低溫。</p><a class="button" href="https://0921temp-wqdwe6ji5yamxokonwrvaa.streamlit.app/">開啟互動版 Streamlit ↗</a></header>
+<main>
+<section class="panel"><h2>資料狀態</h2><p id="status" role="status">正在讀取資料快照…</p><p class="muted" id="updated"></p><div class="notice">靜態頁呈現已發布的資料快照，並非即時 API 回應。歷史數值來自各地區一個代表測站，不代表整個地區的極值；無資料時不補造數值。</div></section>
+<div class="grid"><section class="panel"><h2>六區地圖</h2><div id="map" aria-label="六區氣溫地圖"></div><p class="legend"><span><i class="dot" style="background:#1677ff"></i>&lt;20°C</span><span><i class="dot" style="background:#16a34a"></i>20–&lt;25°C</span><span><i class="dot" style="background:#eab308"></i>25–30°C</span><span><i class="dot" style="background:#ef4444"></i>&gt;30°C</span></p></section><section class="panel"><h2>最新完整日期</h2><p id="date" class="muted">—</p><div style="overflow-x:auto"><table><thead><tr><th>地區／代表站</th><th>最低</th><th>最高</th></tr></thead><tbody id="weather-rows"><tr><td colspan="3">讀取中…</td></tr></tbody></table></div></section></div>
+<footer>資料來源：<a href="https://codis.cwa.gov.tw/">中央氣象署 CODiS</a>。本頁由 GitHub Pages 提供，更新程序由 GitHub Actions 定期產生 JSON；網站原始碼與<a href="https://github.com/helen861230-ux/0921temp">安全掃描報告</a>均在 GitHub。</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const locations={'北部地區':[25.03,121.45],'中部地區':[24.15,120.67],'南部地區':[22.95,120.30],'東北部地區':[24.75,121.75],'東部地區':[23.98,121.60],'東南部地區':[22.76,121.14]};
+const map=L.map('map').setView([23.7,121],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(map);
+const color=t=>t<20?'#1677ff':t<25?'#16a34a':t<=30?'#eab308':'#ef4444';
+const txt=(element,value)=>{element.textContent=value};
+fetch('weather.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('尚無資料');return r.json()}).then(data=>{
+ const rows=Array.isArray(data.rows)?data.rows:[];
+ if(!rows.length){txt(document.getElementById('status'),'資料快照尚未產生；請稍後再查看。');txt(document.getElementById('weather-rows'),'');return}
+ const latest=rows.map(r=>r.dataDate).sort().at(-1),today=rows.filter(r=>r.dataDate===latest);
+ txt(document.getElementById('date'),latest+'（CODiS 正式日資料）');txt(document.getElementById('updated'),data.generated_at?'快照產生：'+data.generated_at:'');
+ txt(document.getElementById('status'),`已載入 ${rows.length} 筆資料；最近日期 ${latest}，包含 ${today.length} 個地區。`);
+ const body=document.getElementById('weather-rows');body.replaceChildren();
+ for(const r of today){const tr=document.createElement('tr');for(const value of [r.regionName+'／'+r.stationName,`${r.mint}°C`,`${r.maxt}°C`]){const td=document.createElement('td');txt(td,value);tr.append(td)}body.append(tr);
+   const pos=locations[r.regionName];if(pos){const mid=(Number(r.mint)+Number(r.maxt))/2;const marker=L.circleMarker(pos,{radius:12,color:'#fff',weight:2,fillColor:color(mid),fillOpacity:.95}).addTo(map);const div=document.createElement('div');for(const line of [r.regionName+'／'+r.stationName,latest,`最低 ${r.mint}°C · 最高 ${r.maxt}°C`]){const p=document.createElement('p');txt(p,line);div.append(p)}marker.bindPopup(div)}}
+}).catch(()=>{txt(document.getElementById('status'),'目前無法讀取資料快照；請稍後再試。');document.getElementById('weather-rows').replaceChildren()});
+</script>
+</body></html>
