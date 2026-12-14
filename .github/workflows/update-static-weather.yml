@@ -25,7 +25,7 @@ jobs:
       - name: Install CODiS client
         run: python -m pip install 'requests>=2.32,<3'
       - name: Fetch official daily observations
-        run: python scripts/build_static_weather.py
+        run: python -m scripts.build_static_weather
       - name: Commit refreshed snapshot
         run: |
           git add docs/weather.json
