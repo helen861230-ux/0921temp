@@ -23,11 +23,15 @@ CWA_API_KEY = "你的 CWA API 金鑰"
 
 ## 1207安全掃描與修補
 
-2026-12-07 對本專案進行靜態規則搜尋與程式碼核對，整理出公開部署時需注意的同步端點授權、CWA 即時代理資源控制、Streamlit 手動更新節流與錯誤資訊揭露等問題。**本次只有掃描與修補建議，沒有修改網站程式或執行正式修補。** 儲存庫目前以本機展示為主；未執行 Kali／ZAP 動態掃描或套件 CVE 查詢，不能將未測項目視為通過。
+**12/14 補充**　[直接瀏覽一頁摘要](https://helen861230-ux.github.io/0921temp/security/one-page-summary-2026-12-07.html) · [執行證據](https://github.com/helen861230-ux/0921temp/actions/runs/49273150557)
+
+Kali Linux 執行 Gitleaks，當次提交快照 0 命中。npm audit 回報 12 項相依套件警示，待評估部署影響。本機 HTTP 與檔案權限檢查已執行，ZAP、Nmap 及正式主機驗證尚未執行。
+
+2026-12-07 對本專案進行靜態規則搜尋與程式碼核對，整理出公開部署時需注意的同步端點授權、CWA 即時代理資源控制、Streamlit 手動更新節流與錯誤資訊揭露等問題。**本次只有掃描與修補建議，沒有修改網站程式或執行正式修補。** 12/07 當時未執行 Kali Linux。
 
 - [掃描與修補建議報告](docs/security/scan-and-remediation-2026-12-07.md)：掃描方法、四項發現、程式證據及建議修法。
 - [SDLC 安全驗收報告](docs/security/sdlc-review-2026-12-07.md)：系統資料流、安全需求、HTTP 控制與待驗證清單。
-- [一頁摘要 HTML](docs/security/one-page-summary-2026-12-07.html)：適合快速瀏覽與列印的摘要。
+- [一頁摘要 HTML](https://helen861230-ux.github.io/0921temp/security/one-page-summary-2026-12-07.html)：適合快速瀏覽與列印的摘要。
 
 ## 本機展示（必須先啟動）
 
