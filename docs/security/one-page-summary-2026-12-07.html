@@ -46,7 +46,7 @@
     @page { size:A4; margin:10mm; }
     @media print { html {background:white;} .sheet { width:100%; min-height:0; margin:0; box-shadow:none; border-radius:0;} header{ print-color-adjust:exact; -webkit-print-color-adjust:exact;} .tag,.notice,.flow,.metric{print-color-adjust:exact;-webkit-print-color-adjust:exact;} a{text-decoration:none;} }
     @media (max-width:640px) { .sheet{margin:0;border-radius:0;min-height:0;} header,main{padding-left:20px;padding-right:20px;} footer{padding-left:20px;padding-right:20px;display:block;} h1{font-size:24px;} .findings,.bottom{grid-template-columns:1fr;} .summary{gap:6px;} .metric{padding:9px;} .metric strong{font-size:21px;} }
-  </style>
+  table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid #c9dede;vertical-align:top}th{background:#e6f5f3}td:first-child{font-weight:bold;width:21%}td:last-child{width:29%}h2 a{font-size:12px;text-decoration:underline}@media print{header{padding:12px 20px}main{padding:12px 20px 0}.summary{margin-bottom:8px}.metric,.flow,.finding{padding:7px}h2{margin:9px 0 5px;font-size:15px}.status{margin-top:4px;padding:3px 8px}td,th{padding:4px;font-size:11px}.notice{margin:8px 0;padding:6px}footer{padding:6px 20px}.sheet{overflow:visible}} </style>
 </head>
 <body>
   <div class="sheet">
@@ -54,12 +54,12 @@
       <div class="eyebrow">CWA WEATHER · SECURITY REVIEW</div>
       <h1>0921temp 網站安全掃描｜一頁摘要</h1>
       <div class="subtitle">靜態規則搜尋＋程式碼核對　·　2026-12-07　·　commit c755b985</div>
-      <span class="status">掃描與修補建議完成　｜　網站程式未修改</span>
+      <span class="status">12/14 補充驗證　·　Kali Linux 實測 Gitleaks　·　未修補</span>
     </header>
     <main>
       <section class="summary" aria-label="掃描數字">
         <div class="metric"><strong>23</strong><span>原始碼與設定檔</span></div>
-        <div class="metric"><strong>4</strong><span>需處理的發現</span></div>
+        <div class="metric"><strong>4</strong><span>12/07 程式碼發現</span></div>
         <div class="metric"><strong>0</strong><span>網站程式修改</span></div>
       </section>
       <h2>系統範圍與信任邊界</h2>
@@ -74,13 +74,11 @@
         <article class="finding"><div class="top"><span class="tag medium">中 · F-03</span><h3>手動更新可略過節流</h3></div><p>Streamlit「立即更新資料」傳 force=True，會略過一般 15 分鐘限制；公開部署時可反覆執行更新。</p><p class="fix">建議：限定管理者操作，或改用背景排程與共用冷卻時間。</p><a class="source" href="https://github.com/helen861230-ux/0921temp/blob/c755b9855cc74874e227037544532d308f3273c7/auto_update.py#L19-L41">證據：auto_update.py:19–41 ↗</a></article>
         <article class="finding"><div class="top"><span class="tag low">低 · F-04</span><h3>錯誤與診斷資訊過多</h3></div><p>三個 API 會回傳例外訊息；診斷腳本輸出金鑰片段。未證實完整金鑰洩漏。</p><p class="fix">建議：統一對外錯誤，移除金鑰片段及敏感日誌內容。</p><a class="source" href="https://github.com/helen861230-ux/0921temp/blob/c755b9855cc74874e227037544532d308f3273c7/scripts/inspect-cwa.mjs#L37-L50">證據：scripts/inspect-cwa.mjs:37–50 ↗</a></article>
       </section>
-      <div class="notice"><strong>判讀邊界：</strong>儲存庫文件描述本機展示，尚無公開網站網址；上列風險主要針對對外部署。未執行 Kali 工具、ZAP、Nmap、Nikto、依賴 CVE 查詢或實際 HTTP 測試；未測項目不能視為通過。</div>
-      <section class="bottom">
-        <div class="box"><h3>已有的保護跡象</h3><ul><li>已檢查 SQL 路徑使用參數化查詢，未見直接 SQL 注入證據。</li><li>.gitignore 排除 env 與資料庫；Git 歷史及部署祕密未掃描。</li></ul></div>
-        <div class="box"><h3>掃描結論</h3><ul><li>優先處理 F-01；其後限制 F-02、F-03，再改善 F-04。</li><li>本次只提供修補建議，沒有實施修補或複驗。</li></ul></div>
-      </section>
-    </main>
-    <footer><span>完整證據見「0921temp 靜態掃描與修補建議報告」</span><span>僅限 commit c755b985 的程式碼審查結果</span></footer>
+      <h2>12/14 補充檢查　·　<a href="https://github.com/helen861230-ux/0921temp/actions/runs/49273150557">查看 GitHub Actions 執行紀錄 ↗</a></h2>
+<table><thead><tr><th>檢查項目</th><th>執行結果與限制</th><th>後續驗收</th></tr></thead>
+<tbody><tr><td>第三方套件安全分析</td><td>npm audit 回報 12 項警示，極高 2、高 3、中 7。Python 7 項依賴僅 1 項固定版本。</td><td>先核對極高與高風險套件的部署用途。Python 待查。</td></tr><tr><td>機密資訊掃描</td><td>Kali Linux 2026.4 執行 Gitleaks，提交快照 0 命中。</td><td>Git 歷史與部署祕密未涵蓋。</td></tr><tr><td>動態網站安全測試</td><td>本機首頁與 JSON 均回應 200，六區資料齊全。僅完成功能測試。</td><td>ZAP 未執行。安全標頭與錯誤回應待驗。</td></tr><tr><td>網路及主機安全掃描</td><td>測試服務僅綁定 127.0.0.1，兩個靜態檔權限均為 0644。</td><td>Nmap 未執行。正式主機與防火牆未驗證。</td></tr></tbody></table>
+<div class="notice">GitHub Pages 僅提供靜態地圖與 JSON。F-01～04 來自 12/07 原始碼審查，須依 Next.js 或 Streamlit 的實際部署判斷。未測項目均待驗證。</div></main>
+    <footer><a href="https://github.com/helen861230-ux/0921temp/blob/main/docs/security/scan-and-remediation-2026-12-07.md">完整報告與修補建議 ↗</a><span>補充檢查 #49273150557　·　未執行修補複驗</span></footer>
   </div>
 </body>
 </html>
