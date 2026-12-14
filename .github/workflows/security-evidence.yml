@@ -1,0 +1,62 @@
+name: 0921temp security evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/security-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Dependency inventory and npm advisory totals
+        continue-on-error: true
+        run: |
+          npm --version
+          npm audit --ignore-scripts --json > "$RUNNER_TEMP/audit.json" || test "$?" -eq 1
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/audit.json"); if(!a.metadata) process.exit(2); console.log(a.metadata)'
+      - name: Local static site and host baseline
+        run: |
+          python - <<'PY'
+          import http.server, threading, urllib.request, json, os, stat, functools
+          handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory="docs")
+          with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as srv:
+              threading.Thread(target=srv.serve_forever,daemon=True).start()
+              print("Loopback only",srv.server_address[0])
+              for path in ["/","/weather.json"]:
+                  with urllib.request.urlopen("http://127.0.0.1:%d%s"%(srv.server_port,path),timeout=5) as response:
+                      print(path,response.status,response.headers.get_content_type())
+                      body=response.read()
+                      if path=="/": assert "臺灣六區氣溫地圖" in body.decode()
+                      else:
+                          rows=json.loads(body)["rows"]
+                          day=max(x["dataDate"] for x in rows)
+                          assert len({x["regionName"] for x in rows if x["dataDate"]==day})==6
+                          print(day,"six regions")
+              srv.shutdown()
+          for path in ("docs/index.html","docs/weather.json"):
+              mode=stat.S_IMODE(os.stat(path).st_mode)
+              print(path,oct(mode))
+              assert not mode & stat.S_IWOTH
+          PY
+      - name: Kali Linux and redacted Gitleaks current tree scan
+        run: |
+          mkdir "$RUNNER_TEMP/tree"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/tree"
+          docker run --rm -v "$RUNNER_TEMP/tree:/source:ro" kalilinux/kali-rolling bash -ec '
+            cat /etc/os-release
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends gitleaks >/dev/null
+            gitleaks version
+            result=0
+            gitleaks dir /source --redact=100 --no-banner --report-format json --report-path /tmp/results.json --exit-code 10 >/dev/null 2>&1 || result=$?
+            echo "Gitleaks status $result (0 clean, 10 findings)"
+            test -f /tmp/results.json
+            echo "Finding count $(grep -c RuleID /tmp/results.json || true)"
+            exit "$result"
+          '
