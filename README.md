@@ -2,7 +2,13 @@
 
 使用 **Streamlit + Python sqlite3**，從本機 SQLite 查詢地區氣溫，以折線圖及表格呈現 7／14／30 天或自訂日期範圍。可本機展示，也可按下方步驟部署免費雲端展示。
 
-## 雲端持續更新展示（免費方案，待部署）
+## 點擊即可瀏覽：靜態天氣地圖
+
+[開啟六區天氣靜態地圖](https://helen861230-ux.github.io/0921temp/)（GitHub Pages；首次啟用前需在儲存庫 Settings → Pages，選擇 Deploy from a branch、main、/docs，按 Save）。
+
+地圖與六區表格使用中央氣象署 CODiS 六個代表站的**完整日資料快照**，不是即時觀測，也不是七天預報。頁面標出資料日期與快照產生時間。GitHub Actions 每天約臺灣時間 14:00 嘗試更新 `docs/weather.json`；上游未更新或執行失敗時保留上一份，應以頁面顯示的日期為準。靜態頁不需要 CWA API 金鑰，也不用在訪客電腦安裝 Python；若需互動篩選與開啟時更新，可使用 [Streamlit 互動版](https://0921temp-wqdwe6ji5yamxokonwrvaa.streamlit.app/)。
+
+## 雲端互動展示（免費方案）
 
 GitHub 儲存庫不會自行啟動 Python 網站；`localhost:8501` 只供本機使用。可將本 repo 連至 [Streamlit Community Cloud](https://share.streamlit.io/)，選擇 `main` 分支與 `app.py` 作為入口，部署後再把取得的 `https://…streamlit.app` 網址放在 README。雲端設定的 Secrets（不要提交至 GitHub）使用：
 
