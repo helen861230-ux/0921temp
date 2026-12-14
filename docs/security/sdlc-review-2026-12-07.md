@@ -3,6 +3,8 @@
 檢查日期：2026-12-07（臺灣時間）  
 範圍：[helen861230-ux/0921temp](https://github.com/helen861230-ux/0921temp)，`main` commit `c755b9855cc74874e227037544532d308f3273c7`。涵蓋 Next.js API、Streamlit UI、SQLite 存取及資料更新流程。
 
+> **12/14 更新**　[四項補充驗證與執行證據](scan-and-remediation-2026-12-07.md) 已收錄 Kali Linux 上的 Gitleaks、npm audit、本機 HTTP 及權限檢查。以下保留 12/07 受測版本的原始紀錄。動態安全測試與正式主機掃描仍待驗證。
+
 ## 結論
 
 目前可從程式碼確認：**Next.js 同步端點沒有驗證或頻率限制**；若將 Next.js 服務開放到網際網路，任何能連到網站的人都能反覆發起向 CWA 的請求與 SQLite 寫入。另有公開即時資料代理的資源消耗風險，以及 Streamlit 強制更新按鈕在對外服務時的相似風險。儲存庫文件描述的是本機展示，**這些是對外部署時會暴露的缺陷，並不表示已證實目前有公開可利用的網站**。本報告沒有執行 Kali Linux、ZAP、Nmap、Nikto、Semgrep、`npm audit` 或線上滲透測試；沒有確認漏洞已遭利用，也沒有驗證套件 CVE。
