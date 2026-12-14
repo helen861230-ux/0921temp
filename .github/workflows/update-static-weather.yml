@@ -1,0 +1,34 @@
+name: Update static weather snapshot
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Approx. 14:00 Asia/Taipei; Actions may run later.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_static_weather.py'
+      - '.github/workflows/update-static-weather.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CODiS client
+        run: python -m pip install 'requests>=2.32,<3'
+      - name: Fetch official daily observations
+        run: python scripts/build_static_weather.py
+      - name: Commit refreshed snapshot
+        run: |
+          git add docs/weather.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update CODiS static snapshot'
+          git push
