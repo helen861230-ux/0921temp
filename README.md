@@ -4,7 +4,7 @@
 
 ## 點擊即可瀏覽：靜態天氣地圖
 
-[開啟六區天氣靜態地圖](https://helen861230-ux.github.io/0921temp/)（GitHub Pages；首次啟用前需在儲存庫 Settings → Pages，選擇 Deploy from a branch、main、/docs，按 Save）。
+[開啟六區天氣靜態地圖](https://helen861230-ux.github.io/0921temp/)（GitHub Pages 已啟用，從 `main` 的 `/docs` 發布）。
 
 地圖與六區表格使用中央氣象署 CODiS 六個代表站的**完整日資料快照**，不是即時觀測，也不是七天預報。頁面標出資料日期與快照產生時間。GitHub Actions 每天約臺灣時間 14:00 嘗試更新 `docs/weather.json`；上游未更新或執行失敗時保留上一份，應以頁面顯示的日期為準。靜態頁不需要 CWA API 金鑰，也不用在訪客電腦安裝 Python；若需互動篩選與開啟時更新，可使用 [Streamlit 互動版](https://0921temp-wqdwe6ji5yamxokonwrvaa.streamlit.app/)。
 
