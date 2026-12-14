@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<header><div class="eyebrow">CWA × SQLITE × GIS</div><h1>臺灣六區氣溫地圖</h1><p class="lead">中央氣象署代表測站歷史日資料的靜態展示。資料更新後會顯示最新取得的日期；點地圖標記查看六區最高與最低溫。</p><a class="button" href="https://0921temp-wqdwe6ji5yamxokonwrvaa.streamlit.app/">開啟互動版 Streamlit ↗</a></header>
+<header><div class="eyebrow">CWA × GITHUB PAGES × GIS</div><h1>臺灣六區氣溫地圖</h1><p class="lead">中央氣象署代表測站歷史日資料的靜態展示。資料更新後會顯示最新取得的日期；點地圖標記查看六區最高與最低溫。</p><a class="button" href="https://0921temp-wqdwe6ji5yamxokonwrvaa.streamlit.app/">開啟互動版 Streamlit ↗</a></header>
 <main>
 <section class="panel"><h2>資料狀態</h2><p id="status" role="status">正在讀取資料快照…</p><p class="muted" id="updated"></p><div class="notice">靜態頁呈現已發布的資料快照，並非即時 API 回應。歷史數值來自各地區一個代表測站，不代表整個地區的極值；無資料時不補造數值。</div></section>
 <div class="grid"><section class="panel"><h2>六區地圖</h2><div id="map" aria-label="六區氣溫地圖"></div><p class="legend"><span><i class="dot" style="background:#1677ff"></i>&lt;20°C</span><span><i class="dot" style="background:#16a34a"></i>20–&lt;25°C</span><span><i class="dot" style="background:#eab308"></i>25–30°C</span><span><i class="dot" style="background:#ef4444"></i>&gt;30°C</span></p></section><section class="panel"><h2>最新完整日期</h2><p id="date" class="muted">—</p><div style="overflow-x:auto"><table><thead><tr><th>地區／代表站</th><th>最低</th><th>最高</th></tr></thead><tbody id="weather-rows"><tr><td colspan="3">讀取中…</td></tr></tbody></table></div></section></div>
