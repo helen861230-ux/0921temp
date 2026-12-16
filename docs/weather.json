@@ -1,127 +1,7 @@
 {
-  "generated_at": "2026-12-14T19:06:33+08:00",
+  "generated_at": "2026-12-16T09:55:02+08:00",
   "source": "CWA CODiS representative stations",
   "rows": [
-    {
-      "regionName": "北部地區",
-      "dataDate": "2026-11-14",
-      "mint": 21.6,
-      "maxt": 27.4,
-      "stationId": "466920",
-      "stationName": "臺北",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "中部地區",
-      "dataDate": "2026-11-14",
-      "mint": 20.7,
-      "maxt": 27.3,
-      "stationId": "467490",
-      "stationName": "臺中",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "南部地區",
-      "dataDate": "2026-11-14",
-      "mint": 21.3,
-      "maxt": 26.7,
-      "stationId": "467410",
-      "stationName": "臺南",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "東北部地區",
-      "dataDate": "2026-11-14",
-      "mint": 20.4,
-      "maxt": 27.2,
-      "stationId": "467080",
-      "stationName": "宜蘭",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "東部地區",
-      "dataDate": "2026-11-14",
-      "mint": 21.4,
-      "maxt": 26.6,
-      "stationId": "466990",
-      "stationName": "花蓮",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "東南部地區",
-      "dataDate": "2026-11-14",
-      "mint": 22.7,
-      "maxt": 27.6,
-      "stationId": "467660",
-      "stationName": "臺東",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "北部地區",
-      "dataDate": "2026-11-15",
-      "mint": 20.7,
-      "maxt": 24.0,
-      "stationId": "466920",
-      "stationName": "臺北",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "中部地區",
-      "dataDate": "2026-11-15",
-      "mint": 21.5,
-      "maxt": 28.9,
-      "stationId": "467490",
-      "stationName": "臺中",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "南部地區",
-      "dataDate": "2026-11-15",
-      "mint": 23.9,
-      "maxt": 29.8,
-      "stationId": "467410",
-      "stationName": "臺南",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "東北部地區",
-      "dataDate": "2026-11-15",
-      "mint": 19.6,
-      "maxt": 24.5,
-      "stationId": "467080",
-      "stationName": "宜蘭",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "東部地區",
-      "dataDate": "2026-11-15",
-      "mint": 21.2,
-      "maxt": 25.5,
-      "stationId": "466990",
-      "stationName": "花蓮",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
-    {
-      "regionName": "東南部地區",
-      "dataDate": "2026-11-15",
-      "mint": 23.0,
-      "maxt": 27.5,
-      "stationId": "467660",
-      "stationName": "臺東",
-      "source": "CWA CODiS 日資料",
-      "isPartial": 0
-    },
     {
       "regionName": "北部地區",
       "dataDate": "2026-11-16",
@@ -1797,6 +1677,126 @@
       "dataDate": "2026-12-13",
       "mint": 22.7,
       "maxt": 29.2,
+      "stationId": "467660",
+      "stationName": "臺東",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "北部地區",
+      "dataDate": "2026-12-14",
+      "mint": 17.2,
+      "maxt": 22.5,
+      "stationId": "466920",
+      "stationName": "臺北",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "中部地區",
+      "dataDate": "2026-12-14",
+      "mint": 18.4,
+      "maxt": 27.8,
+      "stationId": "467490",
+      "stationName": "臺中",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "南部地區",
+      "dataDate": "2026-12-14",
+      "mint": 19.1,
+      "maxt": 28.8,
+      "stationId": "467410",
+      "stationName": "臺南",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "東北部地區",
+      "dataDate": "2026-12-14",
+      "mint": 17.0,
+      "maxt": 23.6,
+      "stationId": "467080",
+      "stationName": "宜蘭",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "東部地區",
+      "dataDate": "2026-12-14",
+      "mint": 20.0,
+      "maxt": 24.9,
+      "stationId": "466990",
+      "stationName": "花蓮",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "東南部地區",
+      "dataDate": "2026-12-14",
+      "mint": 20.2,
+      "maxt": 25.0,
+      "stationId": "467660",
+      "stationName": "臺東",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "北部地區",
+      "dataDate": "2026-12-15",
+      "mint": 17.2,
+      "maxt": 19.2,
+      "stationId": "466920",
+      "stationName": "臺北",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "中部地區",
+      "dataDate": "2026-12-15",
+      "mint": 17.2,
+      "maxt": 23.4,
+      "stationId": "467490",
+      "stationName": "臺中",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "南部地區",
+      "dataDate": "2026-12-15",
+      "mint": 17.9,
+      "maxt": 24.0,
+      "stationId": "467410",
+      "stationName": "臺南",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "東北部地區",
+      "dataDate": "2026-12-15",
+      "mint": 16.7,
+      "maxt": 19.5,
+      "stationId": "467080",
+      "stationName": "宜蘭",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "東部地區",
+      "dataDate": "2026-12-15",
+      "mint": 18.8,
+      "maxt": 22.4,
+      "stationId": "466990",
+      "stationName": "花蓮",
+      "source": "CWA CODiS 日資料",
+      "isPartial": 0
+    },
+    {
+      "regionName": "東南部地區",
+      "dataDate": "2026-12-15",
+      "mint": 19.9,
+      "maxt": 25.0,
       "stationId": "467660",
       "stationName": "臺東",
       "source": "CWA CODiS 日資料",
